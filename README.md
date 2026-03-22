@@ -1,13 +1,16 @@
-Network Port Scanner
-A Python-based cybersecurity tool that scans open ports on a target system to detect potential vulnerabilities.
-Features
-Scans ports 1–1024
-Detects open network services
-Displays vulnerable ports
-Purpose
-Built to understand network security, port scanning, and vulnerability detection in cybersecurity.
-Tools Used
-Python
-Socket Programming
-Learning Outcome
-Improved understanding of how network scanning works in cybersecurity and how attackers discover open services.
+import socket
+from datetime import datetime
+target = input("Enter target IP: ")
+print(f"\nScanning target: {target}")
+print("Time started:", datetime.now())
+open_ports = []
+for port in range(1, 1025):
+sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+sock.settimeout(0.2)
+result = sock.connect_ex((target, port))
+if result == 0:
+print(f"Port {port} is OPEN")
+open_ports.append(port)
+sock.close()
+print("\nScan completed")
+print("Open ports:", open_ports)
