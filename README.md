@@ -1,16 +1,14 @@
-import socket
-from datetime import datetime
-target = input("Enter target IP: ")
-print(f"\nScanning target: {target}")
-print("Time started:", datetime.now())
-open_ports = []
-for port in range(1, 1025):
-sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-sock.settimeout(0.2)
-result = sock.connect_ex((target, port))
-if result == 0:
-print(f"Port {port} is OPEN")
-open_ports.append(port)
-sock.close()
-print("\nScan completed")
-print("Open ports:", open_ports)
+This project is a Python based network security tool that scans a target IP address for open ports. It demonstrates basic vulnerability detection techniques used in cybersecurity.
+## Features
+Scans common ports (1–1024)
+Detects open ports on a target system
+Displays live scanning results
+## Security Concepts
+Network reconnaissance
+Port scanning
+Vulnerability detection
+## Technologies Used
+Python (socket library)
+## How to Run
+bash
+python main.py
